@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Seven executed Jupyter notebooks for Owen's quant trading / financial engineering
+Eight executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -29,6 +29,17 @@ data and label results as method checks, not market claims.
 | `liquidity_map.ipynb` | Hourly volume share vs realised vol profile + correlation | Market microstructure; intraday session features |
 | `impact_curve.ipynb` | Walk a limit order book, slippage vs size, power-law fit vs square-root rule | Microstructure/execution; strategy capacity |
 | `risk_throttle.ipynb` | Volatility targeting (exposure capped 10%–150%), realised vol before/after, no-costs caveat | Risk phase; pairs with Monte Carlo VaR |
+
+## Backtest skepticism (after QuantStack @quantstackai, reel DgEJqESMJXZ)
+
+Their claimed out-of-sample stats for a 12-algo Nasdaq-futures stack (Sharpe
+4.01, Calmar 10.1, win rate 76%, profit factor 2.14; single 70/30 split, no
+costs or trial count disclosed) are **their claims, not verified** — this
+notebook manufactures numbers like them from pure noise and teaches the defenses.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `backtest_overfitting_teardown.ipynb` | Multiple-testing inflation, selection leakage in a 70/30 split (leaked 12-algo noise stack prints OOS Sharpe ≈ 4.5; honest/walk-forward ≈ 0), deflated Sharpe ratio vs trial count, cost decay, due-diligence checklist | Validation & risk phases; skepticism pointed at every backtest, starting with our own |
 
 ## Run
 
