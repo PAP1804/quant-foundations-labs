@@ -1,0 +1,42 @@
+# Quant Starter Notebooks — Phase 0
+
+Seven executed Jupyter notebooks for Owen's quant trading / financial engineering
+curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
+All data is **seeded synthetic** (labelled in each notebook) so everything runs
+offline and reproducibly — no credentials, no real-money trading. Each notebook
+notes where a public feed (Binance klines/depth, index history) can replace the
+synthetic series.
+
+## The first four (after Andrea Ligonie, reel DhA8CmhB8u9)
+
+| Notebook | What it builds | Curriculum link |
+|---|---|---|
+| `portfolio_optimiser.ipynb` | Mean-variance efficient frontier, max-Sharpe & min-variance portfolios | Portfolio construction; covariance inputs reused in stat-arb/risk |
+| `backtester.ipynb` | Vectorised MA-crossover backtest, Sharpe/max-DD, explicit lookahead-bias avoidance via `shift(1)` | Reusable infrastructure for every strategy phase |
+| `python_for_finance.ipynb` | Log returns, annualised/rolling vol, correlation heatmap | Descriptive toolkit feeding optimiser + risk throttle |
+| `monte_carlo_simulator.ipynb` | 10,000 GBM paths, outcome percentiles, 95% VaR | Pricing core + risk language |
+
+## Three more (after Rational Edge @rational_edge, reel Dg94PNrC2Cw)
+
+"Don't build a trading bot yet. Build these 3 projects first." His reported
+findings (BTC liquidity corr 0.90 / 7.3% at 14:00 UTC; ETH impact exponent
+0.72 vs square-root 0.50; S&P vol-target exposure 10.2%–150%, vol 19.2%→11.0%)
+are **his, on his data** — these notebooks reproduce the methods on synthetic
+data and label results as method checks, not market claims.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `liquidity_map.ipynb` | Hourly volume share vs realised vol profile + correlation | Market microstructure; intraday session features |
+| `impact_curve.ipynb` | Walk a limit order book, slippage vs size, power-law fit vs square-root rule | Microstructure/execution; strategy capacity |
+| `risk_throttle.ipynb` | Volatility targeting (exposure capped 10%–150%), realised vol before/after, no-costs caveat | Risk phase; pairs with Monte Carlo VaR |
+
+## Run
+
+```bash
+pip install numpy pandas matplotlib scipy jupyter
+jupyter notebook
+```
+
+Reading list companions: Feller *Probability Theory*, Isichenko *Quantitative
+Portfolio Management*, Hand *Dark Data*, Downey *Think Bayes*, Huff *How to
+Lie with Statistics*.
