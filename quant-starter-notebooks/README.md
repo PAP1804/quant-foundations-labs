@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Eight executed Jupyter notebooks for Owen's quant trading / financial engineering
+Nine executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -40,6 +40,18 @@ notebook manufactures numbers like them from pure noise and teaches the defenses
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `backtest_overfitting_teardown.ipynb` | Multiple-testing inflation, selection leakage in a 70/30 split (leaked 12-algo noise stack prints OOS Sharpe ≈ 4.5; honest/walk-forward ≈ 0), deflated Sharpe ratio vs trial count, cost decay, due-diligence checklist | Validation & risk phases; skepticism pointed at every backtest, starting with our own |
+
+## Hypothesis testing (after QuantFinanceToGo @quantfinancetogo, reel Debex7eiZZu)
+
+His simulated run (true Sharpe 1, daily vol 1%, five years, seed 22: t = 1.50,
+p = 13.3%, realised Sharpe 0.67 — not significant despite a real edge) is
+**his, on his simulation**; this notebook reproduces the method on seeded
+synthetic data (seed 22 lands on essentially the same numbers) and extends it
+to power and multiple-testing corrections.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `hypothesis_testing.ipynb` | Null/t/p/CI equivalence, power over 10,000 histories (true Sharpe 1, 5y: ~61% detection), t ≈ Sharpe × √years table, 100 dead strategies (~5 false positives; Bonferroni/Benjamini–Hochberg), caveats + claimed-edge checklist | Statistics & validation phases; mirror image of the teardown — real edges that cannot prove themselves |
 
 ## Run
 
