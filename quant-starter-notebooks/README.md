@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Nine executed Jupyter notebooks for Owen's quant trading / financial engineering
+Ten executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -52,6 +52,18 @@ to power and multiple-testing corrections.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `hypothesis_testing.ipynb` | Null/t/p/CI equivalence, power over 10,000 histories (true Sharpe 1, 5y: ~61% detection), t ≈ Sharpe × √years table, 100 dead strategies (~5 false positives; Bonferroni/Benjamini–Hochberg), caveats + claimed-edge checklist | Statistics & validation phases; mirror image of the teardown — real edges that cannot prove themselves |
+
+## Stat-arb toolkit (after QuantFinance.ai @quantfinance.ai, post Dg3akveozvf)
+
+His four tools — PCA residual portfolios, Johansen cointegration, OU s-score,
+turnover-penalized sizing — labelled by him as simulated/single-path/noisy.
+This notebook builds all four on a seeded synthetic factor model with known
+structure (30 stocks, market + sector factors, OU residuals), so results are
+method checks that flatter every step, not market claims.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `stat_arb_toolkit.ipynb` | PCA residuals (top-4 factors 82.8% of variance; half-life recovered median 24d vs true 19d), hand-implemented Johansen trace test (rank 1 found, hedge ratios recovered, RW control clean), rolling OU s-score strategy (enter \|s\|>1.25, exit \|s\|<0.5), turnover-penalized sizing (turnover −46%; net Sharpe @10bp 2.76 vs naive 1.75, naive underwater @20bp) | Stat-arb phase; Isichenko *Quantitative Portfolio Management* end to end; cost decay + significance from the two skepticism notebooks |
 
 ## Run
 
