@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Ten executed Jupyter notebooks for Owen's quant trading / financial engineering
+Eleven executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -64,6 +64,16 @@ method checks that flatter every step, not market claims.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `stat_arb_toolkit.ipynb` | PCA residuals (top-4 factors 82.8% of variance; half-life recovered median 24d vs true 19d), hand-implemented Johansen trace test (rank 1 found, hedge ratios recovered, RW control clean), rolling OU s-score strategy (enter \|s\|>1.25, exit \|s\|<0.5), turnover-penalized sizing (turnover −46%; net Sharpe @10bp 2.76 vs naive 1.75, naive underwater @20bp) | Stat-arb phase; Isichenko *Quantitative Portfolio Management* end to end; cost decay + significance from the two skepticism notebooks |
+
+## Three financial models (after @nishantaqc, reel DgcOGV6S9LC)
+
+His three models — IPO, Sum-of-the-Parts, option pricing — built here on
+invented round numbers, labelled synthetic throughout. Frameworks, not
+valuations of anything real.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `three_financial_models.ipynb` | IPO cap table/proceeds/dilution across a $14–$18 range (mid: $240m gross, $222.6m net, founders 47.1%→40.0%); SOTP conglomerate (EV $15.4bn, equity $12.2bn vs $9.8bn market cap = 19.7% discount that mostly evaporates at 0.85× multiples); Black–Scholes + Greeks, CRR binomial convergence (error −0.025 @100 steps, −0.0025 @1000), American put premium 0.79, implied-vol inversion, Monte Carlo cross-check | IB/PE/VC modeling lane + derivatives-pricing core; pairs Monte Carlo notebook and Computational-Finance-Course repo |
 
 ## Run
 
