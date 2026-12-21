@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Eleven executed Jupyter notebooks for Owen's quant trading / financial engineering
+Fourteen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -74,6 +74,18 @@ valuations of anything real.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `three_financial_models.ipynb` | IPO cap table/proceeds/dilution across a $14–$18 range (mid: $240m gross, $222.6m net, founders 47.1%→40.0%); SOTP conglomerate (EV $15.4bn, equity $12.2bn vs $9.8bn market cap = 19.7% discount that mostly evaporates at 0.85× multiples); Black–Scholes + Greeks, CRR binomial convergence (error −0.025 @100 steps, −0.0025 @1000), American put premium 0.79, implied-vol inversion, Monte Carlo cross-check | IB/PE/VC modeling lane + derivatives-pricing core; pairs Monte Carlo notebook and Computational-Finance-Course repo |
+
+## Three finance portfolio projects (after @nishantaqc, reel DgzFqc0BdGe)
+
+His three builds — equity research terminal, statement analysis engine,
+FP&A engine — built Dec 21, 2026 on seeded synthetic data, labelled
+throughout. Frameworks, not valuations of anything real.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `equity_research_terminal.ipynb` | 5y FCF forecast, CAPM/WACC build-up (9.11%), DCF both terminal values (Gordon $34.86 vs exit-multiple $43.43; TV ~80% of EV), WACC×g sensitivity grid, peer comps (EV/Rev, EV/EBITDA, P/E medians $38.83/$33.52/$37.02), football field vs $38 synthetic price | IB/equity-research lane; pairs three-models notebook, OpenBB as live-data swap |
+| `financial_statement_analysis.ipynb` | 5y synthetic statements with planted channel-stuffing year; ratio dashboard, DuPont, common-size/trend, accruals flag (receivables +113% vs revenue +25%, CFO/NI 1.15→0.39), Beneish M-score (clean ≈ −2.50, planted −0.91 vs −1.78 threshold) | Forensic accounting; cross-statement checks over single-ratio health |
+| `fpa_forecasting_engine.ipynb` | Driver-based monthly P&L (units×price, recovered seasonality), base/bull/bear 2026 (revenue $193.0m/$205.8m/$178.7m), sensitivity tornado (COGS ratio dominates), exact price/volume/mix variance bridge (+$0.10m/+$0.08m/+$1.22m = +$1.40m, no plug), rolling forecast re-base ($193.0m→$188.4m) | Corporate finance/FP&A lane; budget as accountability baseline vs forecast as steering number |
 
 ## Run
 
