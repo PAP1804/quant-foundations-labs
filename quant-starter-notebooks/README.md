@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Seventeen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Eighteen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -117,6 +117,18 @@ Risk-neutral density from call prices, f(K) = e^(rT)·∂²C/∂K², built Dec 2
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `breeden_litzenberger_implied_pdf.ipynb` | Synthetic smile → call chain → density via second strike derivative (integrates 1.0009, mean 100.71 vs forward 100.50); implied skew −0.55 vs lognormal +0.30; P(S_T<80) 2.96% implied vs 0.93% lognormal (3.2× crash tail); one quote bumped +$0.35 → butterfly cost −0.66, density −0.134 at K=100 (negative density = arbitrage) | Derivatives-pricing core; market-implied road beside formula/tree/MC/PDE; QuantPad noted as AI-IDE tooling |
+
+## LSTM vs naive baseline (after @chatgpt_llm, reel Dg4REiGqt8T)
+
+Price-level R² illusion vs the naive copy-yesterday forecast (Hyndman &
+Athanasopoulos); Fischer & Krauss (2018) returns/direction evaluation.
+Built Dec 21, 2026 on a seeded synthetic random walk with weak planted
+AR(1) signal (φ=0.10), labelled throughout; ridge on lags, not an LSTM —
+the illusion is model-agnostic.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `lstm_vs_naive_baseline.ipynb` | Levels ridge R² 0.9900 vs naive 0.9904 (naive wins RMSE too); returns-space R² −0.036, hit 47.7%, corr −0.06 — worse than predicting zero; honest returns-space ridge recovers lag-1 weight ≈φ, R² +0.0033, hit 52.4% (z +1.87) | Validation strand; baseline discipline, pairs backtest-overfitting notebook |
 
 ## Run
 
