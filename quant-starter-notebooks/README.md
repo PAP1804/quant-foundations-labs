@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Nineteen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Twenty executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -141,6 +141,19 @@ days), labelled throughout; headline % deflated to bp/day, Sharpe, net-of-cost.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `overnight_intraday_decomposition.ipynb` | Exact log decomposition close-to-close = overnight + intraday; overnight 227% of total log return on 30% of variance, Sharpe 1.40 vs intraday −0.52; nights-only 34.4× vs days-only 0.14× vs hold 4.7×; cost sweep: breakeven 3.5 bp one-way, 2 bp halves Sharpe to 0.60, 5 bp loses for 20 years | Anomalies/microstructure; execution timing as cost variable, pairs liquidity-map/impact-curve |
+
+## Kalman filter trend (after @quantmechanicslab, reel DhNJppathVR)
+
+Local-level-plus-trend Kalman filter vs 50-day moving average; their real-data
+test (matched flip rate 13.2 vs 13.7/yr, turn lag 7.4 vs 16.8 days at 8
+bear-market turns since 2000) rebuilt Dec 21, 2026 on seeded synthetic trend
+regimes with known turn dates, labelled throughout; clean planted breaks
+flatter the filter, caveated in-notebook.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `kalman_filter_trend.ipynb` | Predict/measure/blend from scratch; q_slope grid-matched so flips 26 (2.6/yr) <= MA50 36 (3.6/yr), then turn lag at 8 planted turns: Kalman mean 4.8d vs MA50 25.8d, earlier 8/8; steady gain level 0.285 / slope 0.047; impulse response front-loaded vs MA flat 1/50; dynamic hedge ratio: Kalman beta RMSE 0.105 vs OLS-60d 0.303 (shift window 0.042 vs 0.235) | State-space strand; dynamic beta pairs stat-arb toolkit, cantaro86 Kalman series |
+
 
 ## Run
 
