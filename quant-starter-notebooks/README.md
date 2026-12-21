@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Eighteen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Nineteen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -129,6 +129,18 @@ the illusion is model-agnostic.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `lstm_vs_naive_baseline.ipynb` | Levels ridge R² 0.9900 vs naive 0.9904 (naive wins RMSE too); returns-space R² −0.036, hit 47.7%, corr −0.06 — worse than predicting zero; honest returns-space ridge recovers lag-1 weight ≈φ, R² +0.0033, hit 52.4% (z +1.87) | Validation strand; baseline discipline, pairs backtest-overfitting notebook |
+
+
+## Overnight vs intraday decomposition (after @quantpapers, reel DeF6WMaB-NX)
+
+"Strikingly Suspicious Overnight and Intraday Returns" — Micron since 1990
+nights-only +138,330,342%, days-only −99.92%. Rebuilt Dec 21, 2026 on seeded
+synthetic sessions (planted overnight +8 bp/day, intraday −5 bp/day, 5,040
+days), labelled throughout; headline % deflated to bp/day, Sharpe, net-of-cost.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `overnight_intraday_decomposition.ipynb` | Exact log decomposition close-to-close = overnight + intraday; overnight 227% of total log return on 30% of variance, Sharpe 1.40 vs intraday −0.52; nights-only 34.4× vs days-only 0.14× vs hold 4.7×; cost sweep: breakeven 3.5 bp one-way, 2 bp halves Sharpe to 0.60, 5 bp loses for 20 years | Anomalies/microstructure; execution timing as cost variable, pairs liquidity-map/impact-curve |
 
 ## Run
 
