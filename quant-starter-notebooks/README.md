@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Fourteen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Fifteen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -86,6 +86,17 @@ throughout. Frameworks, not valuations of anything real.
 | `equity_research_terminal.ipynb` | 5y FCF forecast, CAPM/WACC build-up (9.11%), DCF both terminal values (Gordon $34.86 vs exit-multiple $43.43; TV ~80% of EV), WACC×g sensitivity grid, peer comps (EV/Rev, EV/EBITDA, P/E medians $38.83/$33.52/$37.02), football field vs $38 synthetic price | IB/equity-research lane; pairs three-models notebook, OpenBB as live-data swap |
 | `financial_statement_analysis.ipynb` | 5y synthetic statements with planted channel-stuffing year; ratio dashboard, DuPont, common-size/trend, accruals flag (receivables +113% vs revenue +25%, CFO/NI 1.15→0.39), Beneish M-score (clean ≈ −2.50, planted −0.91 vs −1.78 threshold) | Forensic accounting; cross-statement checks over single-ratio health |
 | `fpa_forecasting_engine.ipynb` | Driver-based monthly P&L (units×price, recovered seasonality), base/bull/bear 2026 (revenue $193.0m/$205.8m/$178.7m), sensitivity tornado (COGS ratio dominates), exact price/volume/mix variance bridge (+$0.10m/+$0.08m/+$1.22m = +$1.40m, no plug), rolling forecast re-base ($193.0m→$188.4m) | Corporate finance/FP&A lane; budget as accountability baseline vs forecast as steering number |
+
+## Wave equation simulator (after Mario @mario.ships, reel DfPvsXetLBa)
+
+His first of "3 Python projects that make recruiters stop scrolling" — the
+other two (portfolio dashboard, NN from scratch) are already covered by the
+optimiser/python-for-finance notebooks and the AI-math on-ramp. Built
+Dec 21, 2026 on a synthetic unit-square membrane, labelled throughout.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `wave_equation_simulator.ipynb` | 2D damped wave equation, explicit 5-point finite differences (81×81 grid); CFL demonstrated (r=0.60 bounded vs r=0.85 blow-up past 1e6 in 36 steps, limit 1/√2); energy conserved at γ=0 (ratio 0.992 @t=3), decays ≈e^(−2γt) with damping; snapshots + 3D surfaces; bridge to Black–Scholes PDE pricing with a miniature explicit FD pricer (200 nodes, 1,778 steps, price 10.4550 vs BS 10.4506) | Numerical-methods phase; pairs Financial-Models repo (BS PDE) and three-models notebook — the fourth pricing road (formula/tree/MC/PDE) |
 
 ## Run
 
