@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Fifteen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Sixteen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -97,6 +97,17 @@ Dec 21, 2026 on a synthetic unit-square membrane, labelled throughout.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `wave_equation_simulator.ipynb` | 2D damped wave equation, explicit 5-point finite differences (81×81 grid); CFL demonstrated (r=0.60 bounded vs r=0.85 blow-up past 1e6 in 36 steps, limit 1/√2); energy conserved at γ=0 (ratio 0.992 @t=3), decays ≈e^(−2γt) with damping; snapshots + 3D surfaces; bridge to Black–Scholes PDE pricing with a miniature explicit FD pricer (200 nodes, 1,778 steps, price 10.4550 vs BS 10.4506) | Numerical-methods phase; pairs Financial-Models repo (BS PDE) and three-models notebook — the fourth pricing road (formula/tree/MC/PDE) |
+
+## PCA diversification collapse (after Gapodox @trygapodox, reel Dg-8tdzMHAY)
+
+Rolling 21-day PCA on standardized returns; their real-data finding (8 mega-cap
+tech, Apr 2025: PC1 91.6%, effective dimensions 4.98→1.19, avg correlation
+0.17→0.90) rebuilt on a seeded synthetic factor model with a planted
+calm→stress→calm correlation regime shift, labelled throughout.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `pca_diversification_collapse.ipynb` | 8 synthetic assets, 504 days, planted stress quarter; rolling 21d standardized PCA: calm PC1 26.4% / D 5.79 / avg corr 0.03 → stress peak PC1 88.8% / D 1.26 / avg corr 0.87 → recovered 28.8% / 5.49; drop-biggest-day robustness 88.8%→85.8%; equal-weight portfolio vol 7.6% calm vs 40.8% stress (single-name 18.5% vs 44.3%) | Risk strand; participation ratio as regime gauge, pairs risk-throttle/liquidity-map |
 
 ## Run
 
