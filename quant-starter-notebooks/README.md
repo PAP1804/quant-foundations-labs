@@ -1,6 +1,6 @@
 # Quant Starter Notebooks — Phase 0
 
-Sixteen executed Jupyter notebooks for Owen's quant trading / financial engineering
+Seventeen executed Jupyter notebooks for Owen's quant trading / financial engineering
 curriculum (zero-to-expert track, lessons from Jan 5, 2027). Built Dec 19, 2026.
 All data is **seeded synthetic** (labelled in each notebook) so everything runs
 offline and reproducibly — no credentials, no real-money trading. Each notebook
@@ -108,6 +108,15 @@ calm→stress→calm correlation regime shift, labelled throughout.
 | Notebook | Method | Curriculum link |
 |---|---|---|
 | `pca_diversification_collapse.ipynb` | 8 synthetic assets, 504 days, planted stress quarter; rolling 21d standardized PCA: calm PC1 26.4% / D 5.79 / avg corr 0.03 → stress peak PC1 88.8% / D 1.26 / avg corr 0.87 → recovered 28.8% / 5.49; drop-biggest-day robustness 88.8%→85.8%; equal-weight portfolio vol 7.6% calm vs 40.8% stress (single-name 18.5% vs 44.3%) | Risk strand; participation ratio as regime gauge, pairs risk-throttle/liquidity-map |
+
+## Breeden–Litzenberger implied PDF (after QuantPad @quantpad, reel DhBt8zls50B)
+
+Risk-neutral density from call prices, f(K) = e^(rT)·∂²C/∂K², built Dec 21,
+2026 on a seeded synthetic smile (20% ATM, downside skew), labelled throughout.
+
+| Notebook | Method | Curriculum link |
+|---|---|---|
+| `breeden_litzenberger_implied_pdf.ipynb` | Synthetic smile → call chain → density via second strike derivative (integrates 1.0009, mean 100.71 vs forward 100.50); implied skew −0.55 vs lognormal +0.30; P(S_T<80) 2.96% implied vs 0.93% lognormal (3.2× crash tail); one quote bumped +$0.35 → butterfly cost −0.66, density −0.134 at K=100 (negative density = arbitrage) | Derivatives-pricing core; market-implied road beside formula/tree/MC/PDE; QuantPad noted as AI-IDE tooling |
 
 ## Run
 
